@@ -123,10 +123,73 @@ const G = () => (
 
     .ex-card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:2.5rem; text-align:center; max-width:620px; margin:0 auto; box-shadow:var(--shadow); }
 
-    @media (max-width:900px) {
+    @media (max-width:1024px) {
       .sidebar { display:none; }
-      .main { margin-left:0; padding:1.25rem; }
+      .main { margin-left:0 !important; padding:1.25rem; }
       .stats-grid { grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media (max-width:768px) {
+      .nav { padding:0 1.25rem; }
+      .nav-links { display:none; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); gap:0.75rem; }
+      .main { padding:1rem; }
+    }
+
+    @media (max-width:600px) {
+      .stats-grid { grid-template-columns:1fr 1fr; gap:0.625rem; }
+      .stat-val { font-size:1.5rem !important; }
+    }
+
+    /* Mobile bottom nav */
+    .mobile-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 0.5rem 0.25rem;
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+    .mobile-nav-inner {
+      display: flex; justify-content: space-around; align-items: center;
+    }
+    .mobile-nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+      background: none; border: none; cursor: pointer; padding: 0.4rem 0.75rem;
+      border-radius: 10px; transition: all 0.18s; color: var(--muted); min-width: 56px;
+    }
+    .mobile-nav-btn.active { color: var(--blue); background: var(--blue-soft); }
+    .mobile-nav-btn span { font-size: 0.6rem; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    @media (max-width:1024px) {
+      .mobile-nav { display: block; }
+      .main { padding-bottom: 80px !important; }
+    }
+
+    /* Hero responsive */
+    @media (max-width:900px) {
+      .hero-inner { flex-direction: column !important; padding: 2rem 1.5rem !important; gap: 2rem !important; text-align: center; }
+      .hero-visual { display: none !important; }
+      .hero-stats { justify-content: center !important; }
+      .hero-btns { justify-content: center !important; }
+    }
+
+    /* Grid responsive */
+    @media (max-width:768px) {
+      .two-col-grid { grid-template-columns: 1fr !important; }
+      .five-col-grid { grid-template-columns: repeat(2,1fr) !important; }
+      .three-col-grid { grid-template-columns: 1fr !important; }
+      .pricing-grid { flex-direction: column !important; }
+      .profile-header { flex-direction: column !important; align-items: flex-start !important; }
+      .skills-grid { grid-template-columns: repeat(3,1fr) !important; }
+      .badges-grid { grid-template-columns: repeat(3,1fr) !important; }
+      .lb-competition-grid { grid-template-columns: 1fr !important; }
+    }
+
+    @media (max-width:480px) {
+      .five-col-grid { grid-template-columns: repeat(2,1fr) !important; }
+      .skills-grid { grid-template-columns: repeat(2,1fr) !important; }
+      .ex-card { padding: 1.5rem 1.25rem !important; }
+      h1 { font-size: 2rem !important; }
     }
   `}</style>
 );
@@ -263,20 +326,20 @@ const Landing = ({ setPage }) => {
   return (
     <div style={{paddingTop:68}}>
       {/* HERO */}
-      <section style={{minHeight:"calc(100vh - 68px)",display:"flex",alignItems:"center",padding:"4rem 5rem",gap:"5rem",maxWidth:1280,margin:"0 auto"}}>
+      <section style={{minHeight:"calc(100vh - 68px)",display:"flex",alignItems:"center",padding:"4rem 5rem",gap:"5rem",maxWidth:1280,margin:"0 auto"}} className="hero-inner">
         <div style={{flex:1,animation:"fadeUp 0.7s ease forwards"}}>
           <div className="badge badge-blue" style={{marginBottom:"1.75rem"}}>🧠 Plateforme Cognitive #1</div>
-          <h1 style={{fontFamily:"Fraunces,serif",fontSize:"clamp(2.6rem,5vw,4rem)",fontWeight:700,lineHeight:1.1,letterSpacing:"-0.03em",color:"var(--text)",marginBottom:"1.5rem"}}>
+          <h1 style={{fontFamily:"Fraunces,serif",fontSize:"clamp(2.2rem,5vw,4rem)",fontWeight:700,lineHeight:1.1,letterSpacing:"-0.03em",color:"var(--text)",marginBottom:"1.5rem"}}>
             Entraînez votre<br/><em style={{color:"var(--blue)",fontStyle:"italic"}}>cerveau</em> comme<br/>un athlète.
           </h1>
           <p style={{fontSize:"1.05rem",color:"var(--text2)",lineHeight:1.75,marginBottom:"2.5rem",maxWidth:460}}>
             KLN Mind OS est la première plateforme d'entraînement cognitif gamifiée. Mémorisez mieux, pensez plus vite, concentrez-vous plus longtemps.
           </p>
-          <div style={{display:"flex",gap:"0.875rem",flexWrap:"wrap",marginBottom:"3rem"}}>
+          <div style={{display:"flex",gap:"0.875rem",flexWrap:"wrap",marginBottom:"3rem"}} className="hero-btns">
             <button className="btn-primary" style={{fontSize:"1rem",padding:"1rem 2.25rem"}} onClick={()=>setPage("dashboard")}>Tester mon cerveau →</button>
             <button className="btn-ghost" style={{fontSize:"0.95rem"}}>Voir la démo</button>
           </div>
-          <div style={{display:"flex",gap:"2.5rem",flexWrap:"wrap"}}>
+          <div style={{display:"flex",gap:"2.5rem",flexWrap:"wrap"}} className="hero-stats">
             {[{v:"10K+",l:"Utilisateurs"},{v:"98%",l:"Satisfaction"},{v:"42%",l:"↑ Mémoire/30j"},{v:"5",l:"Modules"}].map(s=>(
               <div key={s.l}>
                 <div style={{fontFamily:"Fraunces,serif",fontWeight:700,fontSize:"1.5rem",color:"var(--text)",letterSpacing:"-0.03em"}}>{s.v}</div>
@@ -285,7 +348,7 @@ const Landing = ({ setPage }) => {
             ))}
           </div>
         </div>
-        <div className="float" style={{flex:"0 0 360px",display:"flex",justifyContent:"center"}}>
+        <div className="float hero-visual" style={{flex:"0 0 360px",display:"flex",justifyContent:"center"}}>
           <div style={{background:"var(--card)",borderRadius:28,padding:"2.25rem",boxShadow:"0 20px 60px rgba(0,0,0,0.09), 0 4px 16px rgba(0,0,0,0.05)",border:"1px solid var(--border)"}}>
             <BrainScore score={742} size={210}/>
           </div>
@@ -293,7 +356,7 @@ const Landing = ({ setPage }) => {
       </section>
 
       {/* FEATURES */}
-      <section style={{padding:"6rem 5rem",background:"var(--bg2)",borderTop:"1px solid var(--border)"}}>
+      <section style={{padding:"clamp(3rem,8vw,6rem) clamp(1.25rem,5vw,5rem)",background:"var(--bg2)",borderTop:"1px solid var(--border)"}}>
         <div style={{maxWidth:1100,margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:"3.5rem"}}>
             <div className="badge badge-violet" style={{marginBottom:"1rem"}}>Fonctionnalités</div>
@@ -313,13 +376,13 @@ const Landing = ({ setPage }) => {
       </section>
 
       {/* MODULES */}
-      <section style={{padding:"6rem 5rem"}}>
+      <section style={{padding:"clamp(3rem,8vw,6rem) clamp(1.25rem,5vw,5rem)"}}>
         <div style={{maxWidth:1100,margin:"0 auto"}}>
           <div style={{marginBottom:"2.5rem"}}>
             <div className="badge badge-teal" style={{marginBottom:"1rem"}}>Modules</div>
             <h2 style={{fontFamily:"Fraunces,serif",fontSize:"2rem",fontWeight:700,letterSpacing:"-0.03em"}}>5 modules d'entraînement</h2>
           </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:"1rem"}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:"1rem"}} className="five-col-grid">
             {mods.map(m=>(
               <div key={m.n} className="card" style={{textAlign:"center",padding:"1.75rem 1rem",cursor:"pointer"}}>
                 <div style={{width:48,height:48,borderRadius:14,background:m.bg,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 1rem"}}><Icon name={m.icon} size={22} color={m.color}/></div>
@@ -332,7 +395,7 @@ const Landing = ({ setPage }) => {
       </section>
 
       {/* PRICING */}
-      <section style={{padding:"6rem 5rem",background:"var(--bg2)",borderTop:"1px solid var(--border)"}}>
+      <section style={{padding:"clamp(3rem,8vw,6rem) clamp(1.25rem,5vw,5rem)",background:"var(--bg2)",borderTop:"1px solid var(--border)"}}>
         <div style={{maxWidth:700,margin:"0 auto"}}>
           <div style={{textAlign:"center",marginBottom:"3rem"}}>
             <div className="badge badge-amber" style={{marginBottom:"1rem"}}>Tarifs</div>
@@ -411,7 +474,7 @@ const Dashboard = ({ setSub }) => {
           </div>
         ))}
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}} className="two-col-grid">
         <div className="card">
           <div className="section-title">Score Cerveau</div>
           <div style={{display:"flex",justifyContent:"center",padding:"0.75rem 0 1rem"}}><BrainScore score={742} size={195}/></div>
@@ -604,7 +667,7 @@ const CompetitionPage = () => {
         </div>
         <div className="badge badge-teal">⚡ 247 joueurs en ligne</div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}} className="two-col-grid">
         <div className="card">
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"1.25rem"}}>
             <div className="section-title" style={{marginBottom:0}}>🏆 Classement Global</div>
@@ -692,7 +755,7 @@ const ProfilePage = () => {
           ))}
         </div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.5rem"}} className="two-col-grid">
         <div className="card">
           <div className="section-title">Badges & Récompenses</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"0.75rem"}}>
@@ -722,7 +785,7 @@ const ProfilePage = () => {
         </div>
         <div className="card" style={{gridColumn:"1 / -1"}}>
           <div className="section-title">Analyse Cognitive</div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:"1rem"}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:"1rem"}} className="five-col-grid">
             {skills.map(s=>(
               <div key={s.name} style={{textAlign:"center"}}>
                 <div style={{position:"relative",display:"inline-flex",alignItems:"center",justifyContent:"center",marginBottom:"0.75rem"}}>
@@ -742,6 +805,28 @@ const ProfilePage = () => {
   );
 };
 
+const MobileNav = ({ sub, setSub }) => {
+  const items = [
+    {id:"dashboard",icon:"home",label:"Accueil"},
+    {id:"modules",icon:"brain",label:"Modules"},
+    {id:"exercise",icon:"zap",label:"Exercice"},
+    {id:"competition",icon:"trophy",label:"Compét."},
+    {id:"profile",icon:"user",label:"Profil"},
+  ];
+  return (
+    <div className="mobile-nav">
+      <div className="mobile-nav-inner">
+        {items.map(it=>(
+          <button key={it.id} className={`mobile-nav-btn ${sub===it.id?"active":""}`} onClick={()=>setSub(it.id)}>
+            <Icon name={it.icon} size={20}/>
+            <span>{it.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const AppShell = () => {
   const [sub,setSub]=useState("dashboard");
   const [activeModule,setActiveModule]=useState(null);
@@ -755,7 +840,13 @@ const AppShell = () => {
       default:            return <Dashboard setSub={setSub}/>;
     }
   };
-  return <><Sidebar sub={sub} setSub={setSub}/><main className="main">{content()}</main></>;
+  return (
+    <>
+      <Sidebar sub={sub} setSub={setSub}/>
+      <main className="main">{content()}</main>
+      <MobileNav sub={sub} setSub={setSub}/>
+    </>
+  );
 };
 
 export default function App() {
